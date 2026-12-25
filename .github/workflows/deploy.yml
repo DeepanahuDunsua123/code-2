@@ -23,4 +23,5 @@ jobs:
           fi
           sudo apt-get update -qq && sudo apt-get install -y -qq lftp
           lftp -e "set ftp:ssl-allow no; set net:timeout 15; set net:max-retries 2;
+          
           mirror -R --only-newer --exclude-glob .git* --exclude-glob .github* ./home/ /htdocs/hello; bye" -u "$FTP_USERNAME","$FTP_PASSWORD" "$FTP_SERVER"
